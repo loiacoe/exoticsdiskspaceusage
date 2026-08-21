@@ -19,4 +19,4 @@ def get_glance_codes():
 MAX_DISK_SPACE = 155 * 1024**3 # in kB
 MAX_FILE_NUMBER = int(2.5e6)
 
-REPORT_LIST = ["volker.andreas.austrup@cern.ch"]
+REPORT_LIST = ["eleonora.loiacono@cern.ch"]
