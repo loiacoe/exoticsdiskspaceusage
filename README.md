@@ -6,7 +6,7 @@ Separate scripts are used to monitor the two storage resources:
 - [eos.py](eos.py) for everything related to `/eos/atlas/atlascerngroupdisk/phys-exotics`
 - [gridspace.py](gridspace.py) for everything related to storage on `CERN-PROD_PHYS-EXOTICS` and `TOKYO-LCG2_PHYS-EXOTICS`
 
-The repository is mirrored to [Github](https://github.com/vaustrup/ExoticsDiskspaceUsage), from where the data is fetched in the [Exotics Storage Documenation](https://gitlab.cern.ch/atlas-phys/exot/docs/exotics/-/blob/master/docs/ExoStorageDocs.md?ref_type=heads&plain=1#L272), such that the numbers in the documentation are automatically up-to-date. (This workaround is necessary, because, unfortunately, fetching directly from Gitlab does not work because of CORS restrictions.)
+The repository is mirrored to [Github](https://github.com/eloiacon/ExoticsDiskspaceUsage), from where the data is fetched in the [Exotics Storage Documenation](https://gitlab.cern.ch/atlas-phys/exot/docs/exotics/-/blob/master/docs/ExoStorageDocs.md?ref_type=heads&plain=1#L272), such that the numbers in the documentation are automatically up-to-date. (This workaround is necessary, because, unfortunately, fetching directly from Gitlab does not work because of CORS restrictions.)
 
 ## CI pipeline setup
 
@@ -34,7 +34,7 @@ where `SUBGROUPS` is a list of subgroups to check and defaults to `["ccs", "cdm"
 Similarly, `--report-in-gitlab` is meant to be used in the CI pipeline only. By setting this flag, an issue is created in Gitlab in case of missing information (see below) and assigned to the Exotics disk space manager. For this, the Gitlab user ID is set in [constants.py](constants.py).
 
 The script calls the [EOS Analyser](analysers/eosanalyser.py) which loops through the directories in a given subgroup's folder and tallies the numbers of files as well as the disk space required. For the given subgroup, the data in `reports/<subgroup>.csv` is updated accordingly, including the analysis' Glance code.
-Analysis folders are matched to Glance codes using the look-up table in [glance_codes.csv](glance_codes.csv). The format of the table is "\<FolderName\> \<GlanceCode1,GlanceCode2,...\>". If, during the daily CI pipeline, a folder without matching Glance code is detected, an issue is created automatically (using the `--report-in-gitlab` flag mentioned above) in [https://gitlab.cern.ch/vaustrup/exoticsdiskspaceusage](https://gitlab.cern.ch/vaustrup/exoticsdiskspaceusage) and assigned to the Exotics disk space manager.
+Analysis folders are matched to Glance codes using the look-up table in [glance_codes.csv](glance_codes.csv). The format of the table is "\<FolderName\> \<GlanceCode1,GlanceCode2,...\>". If, during the daily CI pipeline, a folder without matching Glance code is detected, an issue is created automatically (using the `--report-in-gitlab` flag mentioned above) in [https://gitlab.cern.ch/eloiacon/exoticsdiskspaceusage](https://gitlab.cern.ch/eloiacon/exoticsdiskspaceusage) and assigned to the Exotics disk space manager.
 
 ## gridspace.py
 
@@ -71,4 +71,4 @@ Paste the copied value into a new **masked, protected** `STARE_TOKEN_JSON` CI/CD
 
 ## send_weekly_report.py
 
-This script is called once per week in the [CI workflow](.gitlab-ci.yml). It compiles a short summary of the state of the Exotics disk space. If called from within the CERN network (e.g. in the CI pipeline), an email is sent to the Exotics disk space manager, with the report in PDF format as attachment. If you also want to receive this report, please add yourself to the list of subscribers [here](https://gitlab.cern.ch/vaustrup/exoticsdiskspaceusage/-/blob/main/helpers/constants.py?ref_type=heads#L22).
+This script is called once per week in the [CI workflow](.gitlab-ci.yml). It compiles a short summary of the state of the Exotics disk space. If called from within the CERN network (e.g. in the CI pipeline), an email is sent to the Exotics disk space manager, with the report in PDF format as attachment. If you also want to receive this report, please add yourself to the list of subscribers [here](https://gitlab.cern.ch/eloiacon/exoticsdiskspaceusage/-/blob/main/helpers/constants.py?ref_type=heads#L22).
