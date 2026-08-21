@@ -21,7 +21,7 @@ In order for the CI to work, the following CI/CD variables have to be set in the
 
 ## eos.py
 
-This script is called daily in the [CI workflow](.gitlab-ci.yml). The available options are
+This script is called daily in the [CI workflow](.gitlab-ci.yml). The available options are:
 
 ```
   -h, --help            show this help message and exit
