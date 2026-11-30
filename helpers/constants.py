@@ -4,7 +4,7 @@ import datetime
 TODAY = datetime.datetime.now()
 SUBGROUPS = ["ccs", "cdm", "hqt", "jdm", "jmx", "lpx", "lup", "ueh"]
 
-GITLAB_USER_ID = 6032
+GITLAB_USER_ID = 18974  # eloiacon
 
 def get_glance_codes():
     glance_codes = {}
