@@ -16,9 +16,10 @@ def get_issue(project: Project, title: str="", description: str="") -> RESTObjec
         title: str -> title of the issue to retrieve
         description: str -> description to add to the issue if it needs to be created
     """
-    # only look for open issues created by the exowatch Gitlab account
-    # find the ID in the Gitlab account settings
-    issues = project.issues.list(state="opened", author_id="31566")
+    # only look for open issues created by the account owning ACCESS_TOKEN
+    # (e.g. the project access token bot), i.e. by previous runs of this script
+    author_id = project.manager.gitlab.user.id
+    issues = project.issues.list(state="opened", author_id=author_id)
     # then filter by title
     for issue in issues:
         if issue.title == title: 
@@ -33,7 +34,9 @@ def get_project() -> Project:
     Retrieve Gitlab project instance using the private ACCESS_TOKEN stored in the project's CI/CD variables
     """
     gl = gitlab.Gitlab(f'https://{os.getenv("CI_SERVER_HOST")}', private_token=os.getenv('ACCESS_TOKEN'))
-    # make sure the exowatch gitlab account is added as member to the project
+    # authenticate to know which user owns the token (needed to find its issues)
+    gl.auth()
+    # make sure the token's account is a member of the project
     project_id = os.getenv('CI_PROJECT_ID')
     if project_id is None:
         raise ValueError("Cannot find environment variable 'CI_PROJECT_ID'.")
