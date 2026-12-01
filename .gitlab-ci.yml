@@ -6,7 +6,7 @@ stages:
   - email
 
 variables:
-  PYTHON_IMAGE: registry.cern.ch/docker.io/library/python:3.13-slim-bullseye
+  PYTHON_IMAGE: registry.cern.ch/docker.io/library/python:3.13-slim-bookworm # bullseye (Debian 11) is EOL: apt downloads fail
 
 .rules:
   daily:
