@@ -48,6 +48,7 @@ grid_test:
 
 eos:
   stage: report
+  timeout: 6h # counting files in jdm takes > 2h
   tags:
     - eos
   before_script:
